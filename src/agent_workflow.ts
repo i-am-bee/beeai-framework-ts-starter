@@ -5,7 +5,7 @@ import { UnconstrainedMemory } from "beeai-framework/memory/unconstrainedMemory"
 import { createConsoleReader } from "./helpers/reader.js";
 import { isEmpty } from "remeda";
 import { LLMTool } from "beeai-framework/tools/llm";
-import { DuckDuckGoSearchTool } from "beeai-framework/tools/search/duckDuckGoSearch";
+import { WikipediaTool } from "beeai-framework/tools/search/wikipedia";
 import { Workflow } from "beeai-framework/workflows/workflow";
 import { ChatModel } from "beeai-framework/backend/chat";
 import process from "node:process";
@@ -32,10 +32,9 @@ const workflow = new Workflow({
         new UserMessage(
           [
             "Your task is to rewrite the user query so that it guides the content planner and editor to craft a blog post that perfectly aligns with the user's needs. Notes should be used only if the user complains about something.",
-            "If the user query does ",
             "",
-            ...[state.topic && ["# Previous Topic", state.topic, ""]],
-            ...[!isEmpty(state.notes) && ["# Previous Notes", ...state.notes, ""]],
+            ...(state.topic ? ["# Previous Topic", state.topic, ""] : []),
+            ...(!isEmpty(state.notes) ? ["# Previous Notes", ...state.notes, ""] : []),
             "# User Query",
             state.input || "empty",
           ]
@@ -43,31 +42,36 @@ const workflow = new Workflow({
             .join("\n"),
         ),
       ],
-      schema: z
-        .object({
-          error: z
-            .string()
-            .describe(
-              "Use this field only if the user message is not a valid topic and is not a note to an existing blog post.",
-            ),
-        })
-        .or(schema.pick({ topic: true, notes: true })),
+      // One object with every property required, as structured outputs (e.g., OpenAI) need.
+      schema: z.object({
+        error: z
+          .string()
+          .nullable()
+          .describe(
+            "Use this field only if the user message is not a valid topic and is not a note to an existing blog post. Otherwise null.",
+          ),
+        topic: z
+          .string()
+          .nullable()
+          .describe("The topic of the blog post, or null when error is set."),
+        notes: z.array(z.string()),
+      }),
     });
 
-    if ("error" in object) {
+    if (object.error) {
       state.output = object.error;
       return Workflow.END;
     }
 
-    state.notes = object.notes ?? [];
-    state.topic = object.topic;
+    state.notes = object.notes;
+    state.topic = object.topic ?? undefined;
   })
   .addStrictStep("planner", schema.required({ topic: true }), async (state) => {
     const llm = await ChatModel.fromName(process.env.LLM_CHAT_MODEL_NAME as any);
     const agent = new ReActAgent({
       llm,
       memory: new UnconstrainedMemory(),
-      tools: [new DuckDuckGoSearchTool(), new LLMTool({ llm })],
+      tools: [new WikipediaTool(), new LLMTool({ llm })],
     });
 
     const { result } = await agent.run({
