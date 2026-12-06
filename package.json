@@ -4,8 +4,8 @@
   "version": "0.0.1",
   "private": true,
   "engines": {
-    "node": ">=18.0.0",
-    "npm": "^10.0.0"
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
   },
   "files": [
     "dist/**/*"
@@ -36,32 +36,44 @@
     "prepare": "husky && npm run _ensure_env"
   },
   "dependencies": {
-    "@arizeai/openinference-instrumentation-beeai": "^1.5.10",
-    "@opentelemetry/sdk-node": "^0.57.0",
-    "beeai-framework": "^0.1.28",
-    "dotenv": "^16.4.5",
-    "pino": "^9.4.0",
-    "zod": "^3.24.2"
+    "@arizeai/openinference-instrumentation-beeai": "^1.6.8",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/exporter-trace-otlp-proto": "^0.301.2",
+    "@opentelemetry/resources": "^3.1.1",
+    "@opentelemetry/sdk-node": "^0.301.2",
+    "@opentelemetry/sdk-trace": "^3.1.1",
+    "@opentelemetry/semantic-conventions": "^1.45.0",
+    "beeai-framework": "^0.1.33",
+    "dotenv": "^17.4.2",
+    "picocolors": "^1.1.1",
+    "pino": "^9.14.0",
+    "remeda": "^2.62.4",
+    "strip-ansi": "^7.2.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@eslint/js": "^8.57.1",
-    "@types/eslint__js": "^8.42.3",
-    "@types/eslint-config-prettier": "^6.11.3",
-    "@types/node": "^18.15.3",
-    "eslint": "^8.57.1",
-    "eslint-config-prettier": "^8.10.2",
-    "husky": "^9.1.6",
-    "lint-staged": "^15.2.10",
-    "pino-pretty": "^11.2.2",
-    "prettier": "^3.3.3",
-    "rimraf": "^5.0.10",
-    "tsx": "^4.19.1",
-    "typescript": "~5.5.4",
-    "typescript-eslint": "^8.6.0"
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "pino-pretty": "^13.2.0",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
   },
-  "packageManager": "npm@10.7.0",
+  "packageManager": "npm@10.9.4",
   "lint-staged": {
     "*.{ts,js}": "eslint --fix",
     "*": "prettier --ignore-unknown --write"
+  },
+  "overrides": {
+    "ollama-ai-provider-v2": {
+      "zod": "$zod"
+    },
+    "undici": "^6.29.1"
   }
 }

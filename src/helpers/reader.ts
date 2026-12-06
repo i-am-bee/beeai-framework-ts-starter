@@ -21,7 +21,8 @@ export function createConsoleReader({
 
   return {
     write(role: string, data: string) {
-      rl.write(
+      // Not rl.write: the interface is closed once piped input ends, while the agent may still be running.
+      stdout.write(
         [role && R.piped(picocolors.red, picocolors.bold)(role), stripAnsi(data ?? "")]
           .filter(Boolean)
           .join(" ")

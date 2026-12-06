@@ -15,10 +15,11 @@
  */
 
 import "dotenv/config";
-import "@opentelemetry/instrumentation/hook.mjs";
 import { ATTR_SERVICE_NAME, ATTR_SERVICE_VERSION } from "@opentelemetry/semantic-conventions";
 import { Version } from "beeai-framework";
-import { NodeSDK, node, resources } from "@opentelemetry/sdk-node";
+import { NodeSDK } from "@opentelemetry/sdk-node";
+import { resourceFromAttributes } from "@opentelemetry/resources";
+import { ConsoleSpanExporter, SimpleSpanProcessor } from "@opentelemetry/sdk-trace";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-proto";
 import { BeeAIInstrumentation } from "@arizeai/openinference-instrumentation-beeai";
 import * as beeaiFramework from "beeai-framework";
@@ -26,17 +27,17 @@ import * as beeaiFramework from "beeai-framework";
 const beeAIInstrumentation = new BeeAIInstrumentation();
 
 const sdk = new NodeSDK({
-  resource: new resources.Resource({
+  resource: resourceFromAttributes({
     [ATTR_SERVICE_NAME]: "beeai-framework-starter",
     [ATTR_SERVICE_VERSION]: Version,
   }),
   spanProcessors: [
-    new node.SimpleSpanProcessor(
-      new OTLPTraceExporter({
+    new SimpleSpanProcessor({
+      exporter: new OTLPTraceExporter({
         url: "http://127.0.0.1:6006/v1/traces",
       }),
-    ),
-    new node.SimpleSpanProcessor(new node.ConsoleSpanExporter()),
+    }),
+    new SimpleSpanProcessor({ exporter: new ConsoleSpanExporter() }),
   ],
 });
 

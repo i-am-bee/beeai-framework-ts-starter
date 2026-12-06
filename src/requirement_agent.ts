@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { RequirementAgent } from "beeai-framework/agents/requirement/agent";
 import { ConditionalRequirement } from "beeai-framework/agents/requirement/requirements/conditional";
 import { ChatModel } from "beeai-framework/backend/chat";
