@@ -22,6 +22,17 @@ This starter template lets you quickly start working with the [BeeAI Framework](
 2. Install dependencies `npm ci`.
 3. Configure your project by filling in missing values in the `.env` file (default LLM provider is locally hosted `Ollama`).
    To use another provider, install its package and set `LLM_CHAT_MODEL_NAME`, for example `npm install @ai-sdk/openai` and `LLM_CHAT_MODEL_NAME="openai:gpt-4.1-mini"`.
+
+   | Provider       | Package to install                         |
+   | -------------- | ------------------------------------------ |
+   | Ollama         | already included                           |
+   | OpenAI         | `@ai-sdk/openai`                           |
+   | Azure OpenAI   | `@ai-sdk/azure`                            |
+   | Groq           | `@ai-sdk/groq`                             |
+   | Google Vertex  | `@ai-sdk/google-vertex`                    |
+   | Amazon Bedrock | `@ai-sdk/amazon-bedrock`                   |
+   | watsonx        | `@ibm-cloud/watsonx-ai ibm-cloud-sdk-core` |
+
 4. Run the agent `npm run start src/agent.ts`
 
 To run an agent with a custom prompt, simply do this `npm run start src/agent.ts <<< 'Hello Bee!'`

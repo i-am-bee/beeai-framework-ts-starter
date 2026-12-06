@@ -5,7 +5,7 @@ import { UnconstrainedMemory } from "beeai-framework/memory/unconstrainedMemory"
 import { createConsoleReader } from "./helpers/reader.js";
 import { isEmpty } from "remeda";
 import { LLMTool } from "beeai-framework/tools/llm";
-import { DuckDuckGoSearchTool } from "beeai-framework/tools/search/duckDuckGoSearch";
+import { WikipediaTool } from "beeai-framework/tools/search/wikipedia";
 import { Workflow } from "beeai-framework/workflows/workflow";
 import { ChatModel } from "beeai-framework/backend/chat";
 import process from "node:process";
@@ -71,7 +71,7 @@ const workflow = new Workflow({
     const agent = new ReActAgent({
       llm,
       memory: new UnconstrainedMemory(),
-      tools: [new DuckDuckGoSearchTool(), new LLMTool({ llm })],
+      tools: [new WikipediaTool(), new LLMTool({ llm })],
     });
 
     const { result } = await agent.run({
